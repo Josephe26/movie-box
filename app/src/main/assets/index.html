@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial;padding-bottom:75px}
+header{position:fixed;top:0;left:0;right:0;padding:16px;background:linear-gradient(#000c,transparent);display:flex;justify-content:space-between;z-index:5}
+.logo{color:#e50914;font-size:29px;font-weight:900}
+.hero{height:72vh;background:linear-gradient(transparent 40%,#000),linear-gradient(135deg,#7a0000,#222,#b8860b);display:flex;align-items:end;padding:22px}
+.hero h1{font-size:43px;margin:8px 0}
+.badge{background:#e50914;padding:5px 9px;border-radius:5px;font-weight:bold}
+button{border:0;border-radius:7px;padding:13px 16px;font-weight:bold;margin:3px}
+.play{background:#fff}.pay{background:#ffcc00}.down{background:#444;color:#fff}
+.row{padding-left:16px}.films{display:flex;gap:10px;overflow-x:auto}
+.card{min-width:128px}.poster{height:190px;border-radius:8px;display:flex;align-items:end;padding:10px;font-weight:900;font-size:21px;background:linear-gradient(160deg,#e50914,#2b0000)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:13px;text-align:center}
+#modal{display:none;position:fixed;inset:0;background:#000d;z-index:9;padding:20px}
+.box{background:#1c1c1c;border-radius:16px;padding:20px;margin-top:15vh}
+input{width:100%;padding:14px;border-radius:8px;border:0;margin:8px 0;box-sizing:border-box}
+</style></head><body>
+<header><div class="logo">MOVIE BOX</div><div>Search</div></header>
+<section class="hero"><div>
+<span class="badge">MY FILM</span>
+<h1>My First Film</h1>
+<p>My own films. One film: <b>50 FCFA</b></p>
+<button class="play" onclick="openPay('My First Film')">Play</button>
+<button class="pay" onclick="openPay('My First Film')">Pay MTN MoMo</button>
+<button class="down" onclick="openPay('My First Film')">Download</button>
+</div></section>
+<div id="rows"></div>
+<div id="modal"><div class="box">
+<button onclick="closePay()" style="float:right">X</button>
+<h2 id="filmName"></h2><p>Price: <b>50 FCFA</b></p>
+<p style="background:#ffcc00;color:#000;padding:15px;border-radius:12px">
+Send MTN MoMo to<br><b style="font-size:26px">674618657</b><br>
+<button onclick="copyNum()">Copy Number</button></p>
+<label>MoMo transaction ID</label>
+<input id="tid" placeholder="Write transaction ID">
+<button style="background:#25d366;width:100%" onclick="sendProof()">Send Proof on WhatsApp</button>
+<label>Download code</label>
+<input id="code" placeholder="Code from Movie Box">
+<button style="background:#e50914;color:#fff;width:100%" onclick="unlock()">Download Film</button>
+<p id="msg"></p>
+</div></div>
+<nav><span>Home</span><span>Search</span><span>Downloads</span><span>Profile</span></nav>
+<script>
+let current="";
+const films=["My First Film","My Second Film","My Third Film","My Fourth Film"];
+function makeRow(title){
+let h='<section class="row"><h2>'+title+'</h2><div class="films">';
+films.forEach(function(f){
+h+='<div class="card" onclick="openPay(\''+f+'\')">';
+h+='<div class="poster">'+f+'</div><p>'+f+'<br>50 FCFA</p></div>';
+});
+return h+"</div></section>";
+}
+document.getElementById("rows").innerHTML=makeRow("My Films")+makeRow("New Films");
+function openPay(f){current=f;document.getElementById("filmName").innerText=f;document.getElementById("modal").style.display="block"}
+function closePay(){document.getElementById("modal").style.display="none"}
+function copyNum(){Android.copyNumber("674618657")}
+function sendProof(){
+let t=document.getElementById("tid").value;
+let m="Hello Movie Box, I paid 50 FCFA for "+current+". Transaction ID: "+t;
+Android.openUrl("https://wa.me/237674618657?text="+encodeURIComponent(m));
+}
+function unlock(){document.getElementById("msg").innerText="Send MoMo proof first. Movie Box will give you code and film link."}
+</script></body></html>
