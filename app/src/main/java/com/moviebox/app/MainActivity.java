@@ -25,10 +25,11 @@ public class MainActivity extends Activity {
         web=new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
-        web.addJavascriptInterface(new Bridge(),"Android");
+        web.addJavascriptInterface(new Bridge(),"Android"); web.addJavascriptInterface(new B2(),"Player");
         web.setWebViewClient(new WebViewClient());
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
     }
-    public void onBackPressed(){ if(web.canGoBack()) web.goBack(); else super.onBackPressed(); }
+    class B2{ @android.webkit.JavascriptInterface public void playVideo(String u){ Intent i=new Intent(MainActivity.this,PlayerActivity.class); i.putExtra("url",u); startActivity(i);} }
+ public void onBackPressed(){ if(web.canGoBack()) web.goBack(); else super.onBackPressed(); }
 }
